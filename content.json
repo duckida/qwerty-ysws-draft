@@ -1,0 +1,24 @@
+{
+  "howItWorks": {
+    "intro": "The whole thing, start to finish.",
+    "steps": [
+      {
+        "heading": "1. Pick something small",
+        "body": "A game, a tool, a site. If it runs on the phone, it counts."
+      },
+      {
+        "heading": "2. Build it",
+        "body": "Use the BlackBerry SDK for a Java app, or plain HTML for a site."
+      },
+      {
+        "heading": "3. Ship it",
+        "body": "Put the code online and send it in with a short demo."
+      },
+      {
+        "heading": "4. Get your phone",
+        "body": "We mail you a real BlackBerry, plus accessories and mods."
+      }
+    ],
+    "footer": "Open to all teens. Free."
+  }
+}
