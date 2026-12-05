@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Hack Club QWERTY",
-    "description": "You ship a Java app or an HTML website that runs on a BlackBerry. We ship a real BlackBerry phone, plus accessories and mods."
+    "description": "Build a Java app or HTML website that runs on a BlackBerry get a free real BlackBerry!"
   },
   "home": {
     "apps": {
@@ -23,38 +23,38 @@
   },
   "about": {
     "title": "About",
-    "lead": "QWERTY is a Hack Club YSWS: you ship, we ship.",
+    "lead": "Build a Java app or HTML website that runs on a BlackBerry get a free real BlackBerry :D",
     "sections": [
       {
-        "heading": "You ship",
-        "body": "A Java app or an HTML website that runs on a BlackBerry phone."
+        "heading": "You build",
+        "body": "A Java app or HTML website that works on a BlackBerry phone."
       },
       {
-        "heading": "We ship",
-        "body": "A real BlackBerry phone, plus accessories and mods for it."
+        "heading": "We send you",
+        "body": "A real BlackBerry phone (ooh, clicky...)"
       },
       {
         "heading": "What counts",
-        "body": "Games, tools, sites. Anything that runs on the phone. Keep it small and make it yours."
+        "body": "Anything that runs on the phone like games, tools, or fun sites!"
       },
       {
         "heading": "Examples",
-        "body": "A Snake clone. A to-do list. A weather app. Your own site."
+        "body": "A flappy bird game, AI chat app, or weather tool"
       }
     ],
-    "note": "Open to all teens. Free."
+    "note": "Free & open to all high school students, thanks to Hack Club!"
   },
   "howItWorks": {
     "title": "How it works",
-    "intro": "The whole thing, start to finish.",
+    "intro": "Everything you need to know",
     "steps": [
       {
-        "heading": "1. Pick something small",
-        "body": "A game, a tool, a site. If it runs on the phone, it counts."
+        "heading": "1. Come up with an idea",
+        "body": "Like a game, app, or website! BlackBerries have 35 physical keys + a joystick you can use for input :D"
       },
       {
         "heading": "2. Build it",
-        "body": "Use the BlackBerry SDK for a Java app, or plain HTML for a site."
+        "body": "Use J2ME or BlackBerry SDK for a Java app, or HTML+PHP for a site."
       },
       {
         "heading": "3. Ship it",
@@ -62,13 +62,13 @@
       },
       {
         "heading": "4. Get your phone",
-        "body": "We mail you a real BlackBerry, plus accessories and mods."
+        "body": "We'll send you a REAL BlackBerry phone!"
       }
     ],
-    "footer": "Open to all teens. Free."
+    "footer": "."
   },
   "hint": {
-    "keyboard": "← → move · Enter open · Esc back",
-    "touch": "Tap an app to open it"
+    "keyboard": "use ← → or the joystick to move · Enter or the joystick to click · Esc or the back button to go back",
+    "touch": "Tap an app or use the joystick to open it"
   }
 }
