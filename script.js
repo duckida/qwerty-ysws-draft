@@ -243,32 +243,75 @@
     new ResizeObserver(() => syncScrollbar(doc)).observe(doc);
   });
 
-  /* "How it works" comes from content.json */
+  /* Content comes from content.json */
 
-  async function loadHowItWorks() {
+  function setText(id, value) {
+    if (typeof value !== 'string') return;
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function renderSections(container, sections, headingClass) {
+    container.replaceChildren();
+    (sections || []).forEach((section) => {
+      const heading = document.createElement('h2');
+      if (headingClass) heading.className = headingClass;
+      heading.textContent = section.heading || '';
+
+      const body = document.createElement('p');
+      body.textContent = section.body || '';
+
+      container.append(heading, body);
+    });
+  }
+
+  function applyContent(data) {
+    const meta = data.meta || {};
+    if (meta.title) document.title = meta.title;
+    if (meta.description) {
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute('content', meta.description);
+    }
+
+    const apps = (data.home && data.home.apps) || {};
+    icons.forEach((el) => {
+      const app = apps[el.dataset.app];
+      if (!app) return;
+      const label = el.querySelector('.appicon__label');
+      if (label && typeof app.label === 'string') label.textContent = app.label;
+      if (typeof app.url === 'string') el.href = app.url;
+    });
+
+    const about = data.about || {};
+    setText('about-title', about.title);
+    setText('about-lead', about.lead);
+    const aboutLead = document.getElementById('about-lead');
+    if (aboutLead) aboutLead.hidden = !about.lead;
+    const aboutSections = document.getElementById('about-sections');
+    if (aboutSections && Array.isArray(about.sections)) {
+      renderSections(aboutSections, about.sections);
+    }
+    setText('about-note', about.note);
+    const aboutNote = document.getElementById('about-note');
+    if (aboutNote) aboutNote.hidden = !about.note;
+    syncScrollbar(views.get('about').querySelector('.doc'));
+
+    const how = data.howItWorks || null;
+    setText('how-title', (how && how.title) || 'How it works');
     const intro = document.getElementById('how-intro');
     const steps = document.getElementById('how-steps');
     const footer = document.getElementById('how-footer');
-    let how = null;
-
-    try {
-      const res = await fetch('content.json', { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        how = data && data.howItWorks;
-      }
-    } catch (err) {
-      /* file:// or offline — fall through to the placeholder */
-    }
 
     if (!how) {
       intro.textContent = 'Details coming soon.';
+      intro.hidden = false;
       return;
     }
 
     intro.textContent = how.intro || '';
     intro.hidden = !how.intro;
 
+    steps.replaceChildren();
     (how.steps || []).forEach((step) => {
       const wrap = document.createElement('div');
       wrap.className = 'step';
@@ -286,11 +329,27 @@
 
     footer.textContent = how.footer || '';
     footer.hidden = !how.footer;
-
     syncScrollbar(views.get('how').querySelector('.doc'));
+
+    const hintContent = data.hint || {};
+    setText('hint-keys', hintContent.keyboard);
+    setText('hint-touch', hintContent.touch);
   }
 
-  loadHowItWorks();
+  async function loadContent() {
+    try {
+      const res = await fetch('content.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Failed to load content.json');
+      const data = await res.json();
+      applyContent(data);
+    } catch (err) {
+      /* file:// or offline — keep the built-in fallback copy */
+      const intro = document.getElementById('how-intro');
+      if (intro && !intro.textContent) intro.textContent = 'Details coming soon.';
+    }
+  }
+
+  loadContent();
 
   /* The hint leaves after the first input */
 

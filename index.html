@@ -44,7 +44,7 @@
                 <path d="M16 12.75a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16 22.25c-.552 0-1-.392-1-.875v-6.25c0-.483.448-.875 1-.875s1 .392 1 .875v6.25c0 .483-.448.875-1 .875z"/>
               </svg>
             </span>
-            <span class="appicon__label">About</span>
+            <span class="appicon__label" data-text="label-about">About</span>
           </a>
 
           <a class="appicon" href="#how" data-app="how">
@@ -56,7 +56,7 @@
                       d="M10 7c0 1.105-.895 2-2 2s-2-.895-2-2 .895-2 2-2 2 .895 2 2zM15 5.879c-.552 0-1 .448-1 1s.448 1 1 1h12c.552 0 1-.448 1-1s-.448-1-1-1H15zM15 14.879c-.552 0-1 .448-1 1s.448 1 1 1h12c.552 0 1-.448 1-1s-.448-1-1-1H15zM14 24.879c0-.552.448-1 1-1h12c.552 0 1 .448 1 1s-.448 1-1 1H15c-.552 0-1-.448-1-1zM8 17.879c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM10 24.879c0 1.105-.895 2-2 2s-2-.895-2-2 .895-2 2-2 2 .895 2 2z"/>
               </svg>
             </span>
-            <span class="appicon__label">How it works</span>
+            <span class="appicon__label" data-text="label-how">How it works</span>
           </a>
 
           <a class="appicon" href="https://rsvp.hackclub.community/qwerty" data-app="rsvp"
@@ -69,7 +69,7 @@
                       d="M10.707 14.293c-.39.39-.39 1.024 0 1.414l4.586 4.586c.39.39 1.024.39 1.414 0l11.586-11.586c.39-.39.39-1.024 0-1.414l-.336-.336c-.39-.39-1.024-.39-1.414 0L16 17.5l-3.543-3.543c-.39-.39-1.024-.39-1.414 0l-.336.336z"/>
               </svg>
             </span>
-            <span class="appicon__label">RSVP</span>
+            <span class="appicon__label" data-text="label-rsvp">RSVP</span>
           </a>
 
           <a class="appicon" href="https://app.slack.com/client/E09V59WQY1E/C0CP747222K" data-app="slack"
@@ -82,7 +82,7 @@
                 <path d="M80.1 99.8c7.3 0 13.2 5.9 13.2 13.2 0 7.3-5.9 13.2-13.2 13.2-7.3 0-13.2-5.9-13.2-13.2V99.8h13.2zm0-6.6c-7.3 0-13.2-5.9-13.2-13.2 0-7.3 5.9-13.2 13.2-13.2h33.1c7.3 0 13.2 5.9 13.2 13.2 0 7.3-5.9 13.2-13.2 13.2H80.1z" fill="#ECB22E"/>
               </svg>
             </span>
-            <span class="appicon__label">Slack</span>
+            <span class="appicon__label" data-text="label-slack">Slack</span>
           </a>
         </nav>
       </div>
@@ -96,21 +96,23 @@
                     stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <span class="titlebar__title">About</span>
+          <span class="titlebar__title" id="about-title">About</span>
         </header>
 
         <div class="docwrap">
-          <div class="doc">
-            <p class="lead">QWERTY is a Hack Club YSWS: you ship, we ship.</p>
-            <h2>You ship</h2>
-            <p>A Java app or an HTML website that runs on a BlackBerry phone.</p>
-            <h2>We ship</h2>
-            <p>A real BlackBerry phone, plus accessories and mods for it.</p>
-            <h2>What counts</h2>
-            <p>Games, tools, sites. Anything that runs on the phone. Keep it small and make it yours.</p>
-            <h2>Examples</h2>
-            <p>A Snake clone. A to-do list. A weather app. Your own site.</p>
-            <p class="note">Open to all teens. Free.</p>
+          <div class="doc" id="about-doc">
+            <p class="lead" id="about-lead">QWERTY is a Hack Club YSWS: you ship, we ship.</p>
+            <div id="about-sections">
+              <h2>You ship</h2>
+              <p>A Java app or an HTML website that runs on a BlackBerry phone.</p>
+              <h2>We ship</h2>
+              <p>A real BlackBerry phone, plus accessories and mods for it.</p>
+              <h2>What counts</h2>
+              <p>Games, tools, sites. Anything that runs on the phone. Keep it small and make it yours.</p>
+              <h2>Examples</h2>
+              <p>A Snake clone. A to-do list. A weather app. Your own site.</p>
+            </div>
+            <p class="note" id="about-note">Open to all teens. Free.</p>
           </div>
           <div class="scrollbar" aria-hidden="true"><div class="scrollbar__thumb"></div></div>
         </div>
@@ -125,7 +127,7 @@
                     stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <span class="titlebar__title">How it works</span>
+          <span class="titlebar__title" id="how-title">How it works</span>
         </header>
 
         <div class="docwrap">
@@ -147,7 +149,7 @@
   </div>
 </main>
 
-<p class="hint" id="hint"><span class="hint__keys">← → move · Enter open · Esc back</span><span class="hint__touch">Tap an app to open it</span></p>
+<p class="hint" id="hint"><span class="hint__keys" id="hint-keys">← → move · Enter open · Esc back</span><span class="hint__touch" id="hint-touch">Tap an app to open it</span></p>
 
 <script src="script.js"></script>
 </body>

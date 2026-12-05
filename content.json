@@ -1,5 +1,51 @@
 {
+  "meta": {
+    "title": "Hack Club QWERTY",
+    "description": "You ship a Java app or an HTML website that runs on a BlackBerry. We ship a real BlackBerry phone, plus accessories and mods."
+  },
+  "home": {
+    "apps": {
+      "about": {
+        "label": "About"
+      },
+      "how": {
+        "label": "How it works"
+      },
+      "rsvp": {
+        "label": "RSVP",
+        "url": "https://rsvp.hackclub.community/qwerty"
+      },
+      "slack": {
+        "label": "Slack",
+        "url": "https://app.slack.com/client/E09V59WQY1E/C0CP747222K"
+      }
+    }
+  },
+  "about": {
+    "title": "About",
+    "lead": "QWERTY is a Hack Club YSWS: you ship, we ship.",
+    "sections": [
+      {
+        "heading": "You ship",
+        "body": "A Java app or an HTML website that runs on a BlackBerry phone."
+      },
+      {
+        "heading": "We ship",
+        "body": "A real BlackBerry phone, plus accessories and mods for it."
+      },
+      {
+        "heading": "What counts",
+        "body": "Games, tools, sites. Anything that runs on the phone. Keep it small and make it yours."
+      },
+      {
+        "heading": "Examples",
+        "body": "A Snake clone. A to-do list. A weather app. Your own site."
+      }
+    ],
+    "note": "Open to all teens. Free."
+  },
   "howItWorks": {
+    "title": "How it works",
     "intro": "The whole thing, start to finish.",
     "steps": [
       {
@@ -20,5 +66,9 @@
       }
     ],
     "footer": "Open to all teens. Free."
+  },
+  "hint": {
+    "keyboard": "← → move · Enter open · Esc back",
+    "touch": "Tap an app to open it"
   }
 }

@@ -10,8 +10,8 @@ homescreen with four apps.
 | --- | --- |
 | About | What QWERTY is, what counts, some examples |
 | How it works | Steps, read from `content.json` |
-| RSVP | Opens <https://rsvp.hackclub.community/qwerty> |
-| Slack | Opens the QWERTY channel in Slack |
+| RSVP | Opens the RSVP link from `content.json` |
+| Slack | Opens the Slack link from `content.json` |
 
 ## Run it
 
@@ -21,8 +21,8 @@ python3 -m http.server 5173
 
 Then open <http://localhost:5173>.
 
-The "How it works" app fetches `content.json`, so use the server (opening
-`index.html` directly still works, it just shows "Details coming soon").
+The page fetches `content.json` for its copy, so use the server (opening
+`index.html` directly still works, it just falls back to the built-in text).
 
 ## Controls
 
@@ -34,12 +34,28 @@ The "How it works" app fetches `content.json`, so use the server (opening
   apps), the back key and the end key both go home.
 - Wheel over the phone scrolls the open app.
 
-## Editing the "How it works" app
+## Editing the content
 
-Everything in that app comes from `content.json`:
+All page text lives in [`content.json`](/Users/nirvaan/Developer/nodeprojects/qwerty-ysws/content.json):
+
+- `meta.title` / `meta.description` — page title and meta description.
+- `home.apps` — app labels and the RSVP/Slack URLs.
+- `about` — About screen title, lead, sections, and footer note.
+- `howItWorks` — How it works title, intro, steps, and footer.
+- `hint` — the keyboard/touch hint under the phone.
+
+Example:
 
 ```json
 {
+  "about": {
+    "title": "About",
+    "lead": "QWERTY is a Hack Club YSWS: you ship, we ship.",
+    "sections": [
+      { "heading": "You ship", "body": "A Java app or an HTML website that runs on a BlackBerry phone." }
+    ],
+    "note": "Open to all teens. Free."
+  },
   "howItWorks": {
     "intro": "One line at the top.",
     "steps": [
@@ -50,22 +66,15 @@ Everything in that app comes from `content.json`:
 }
 ```
 
-Add, remove or reorder steps and reload. `intro` and `footer` are optional.
-
-## Changing the links
-
-Both live in `index.html`, on the `.appicon` anchors:
-
-- RSVP — `href="https://rsvp.hackclub.community/qwerty"`
-- Slack — `href="https://app.slack.com/client/E09V59WQY1E/C0CP747222K"`
+Add, remove, or reorder sections/steps and reload. Optional text fields can be left empty.
 
 ## Files
 
 - `index.html` — the phone, the homescreen, the two app screens.
 - `styles.css` — layout, BlackBerry OS styling, and the measured screen,
   trackpad and key overlays.
-- `script.js` — focus, keys, trackpad, scrollbars, `content.json` loader.
-- `content.json` — the copy for "How it works".
+- `script.js` — focus, keys, trackpad, scrollbars, and content loader.
+- `content.json` — all page text and app links.
 - `assets/blackberry-bold-9700.webp` — the photo.
 
 ## Icons
